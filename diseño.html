@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Cursos - SPA Responsivo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #0d3b66;
+            --secondary-color: #f4a261;
+            --accent-color: #2a9d8f;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Header y navegación */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sección de filtros */
+        .filters-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .filters-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group h3 {
+            margin-bottom: 0.8rem;
+            color: var(--gray-color);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background-color: var(--light-color);
+            border: 1px solid #dee2e6;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background-color: #e9ecef;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Grid de tarjetas */
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .courses-header h2 {
+            color: var(--primary-color);
+        }
+
+        .courses-count {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Tarjetas de cursos */
+        .course-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-image {
+            height: 160px;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .course-level {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-category {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .course-description {
+            color: var(--gray-color);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .course-duration i, .course-modules i {
+            margin-right: 0.3rem;
+            color: var(--accent-color);
+        }
+
+        .enroll-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .enroll-btn:hover {
+            background-color: #0a2e4d;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .navbar {
+                padding: 0.5rem 0;
+            }
+
+            .filters {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .filter-group {
+                min-width: 100%;
+            }
+
+            .courses-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Saberes MX</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#">Cursos</a>
+            <a href="#">Rutas de Formación</a>
+            <a href="#">Mi Aprendizaje</a>
+            <a href="#">Contacto</a>
+        </div>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+</header>
+
+<!-- Contenido principal -->
+<main class="container">
+    <!-- Filtros -->
+    <section class="filters-section">
+        <h2>Catálogo de cursos</h2>
+        <div class="filters">
+            <div class="filter-group">
+                <h3>Área de conocimiento</h3>
+                <div class="filter-options" id="area-filters">
+                    <button class="filter-btn active">Todas</button>
+                    <button class="filter-btn">Tecnología e Informática</button>
+                    <button class="filter-btn">Ciencia de Datos</button>
+                    <button class="filter-btn">Ingeniería y Manufactura</button>
+                    <button class="filter-btn">Ciencias y Salud</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <h3>Nivel</h3>
+                <div class="filter-options" id="level-filters">
+                    <button class="filter-btn active">Todos</button>
+                    <button class="filter-btn">Básico</button>
+                    <button class="filter-btn">Intermedio</button>
+                    <button class="filter-btn">Avanzado</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de cursos -->
+    <section class="courses-section">
+        <div class="courses-header">
+            <h2>Cursos de Ciencia de Datos</h2>
+            <div class="courses-count">Mostrando 6 cursos</div>
+        </div>
+
+        <div class="courses-grid" id="courses-container">
+            <!-- Las tarjetas se generarán dinámicamente con JavaScript -->
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo">Saberes MX</div>
+        <div class="footer-links">
+            <a href="#">Acerca de</a>
+            <a href="#">Términos y condiciones</a>
+            <a href="#">Política de privacidad</a>
+            <a href="#">Preguntas frecuentes</a>
+            <a href="#">Contacto</a>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Plataforma de Gobierno MX Saberes. Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Datos de los cursos de ciencia de datos
+    const cursos = [
+        {
+            id: 1,
+            titulo: "Fundamentos de Ciencia de Datos",
+            descripcion: "Introducción a los conceptos básicos de la ciencia de datos, incluyendo recolección, limpieza y análisis de datos.",
+            categoria: "Ciencia de Datos",
+            nivel: "Básico",
+            duracion: "40 horas",
+            modulos: 8,
+            icono: "fas fa-chart-line"
+        },
+        {
+            id: 2,
+            titulo: "Machine Learning Aplicado",
+            descripcion: "Aprende a implementar algoritmos de machine learning para resolver problemas reales con Python y Scikit-learn.",
+            categoria: "Ciencia de Datos",
+            nivel: "Intermedio",
+            duracion: "60 horas",
+            modulos: 10,
+            icono: "fas fa-robot"
+        },
+        {
+            id: 3,
+            titulo: "Análisis Estadístico con R",
+            descripcion: "Domina el lenguaje R para realizar análisis estadísticos complejos y visualizaciones de datos avanzadas.",
+            categoria: "Ciencia de Datos",
+            nivel: "Intermedio",
+            duracion: "50 horas",
+            modulos: 9,
+            icono: "fas fa-chart-bar"
+        },
+        {
+            id: 4,
+            titulo: "Big Data y Hadoop",
+            descripcion: "Introducción a las tecnologías de Big Data, incluyendo Hadoop, Spark y procesamiento distribuido.",
+            categoria: "Ciencia de Datos",
+            nivel: "Avanzado",
+            duracion: "70 horas",
+            modulos: 12,
+            icono: "fas fa-database"
+        },
+        {
+            id: 5,
+            titulo: "Visualización de Datos con Tableau",
+            descripcion: "Crea dashboards interactivos y visualizaciones impactantes para comunicar insights de datos efectivamente.",
+            categoria: "Ciencia de Datos",
+            nivel: "Intermedio",
+            duracion: "35 horas",
+            modulos: 7,
+            icono: "fas fa-chart-pie"
+        },
+        {
+            id: 6,
+            titulo: "Deep Learning con TensorFlow",
+            descripcion: "Profundiza en redes neuronales y deep learning utilizando TensorFlow para aplicaciones avanzadas de IA.",
+            categoria: "Ciencia de Datos",
+            nivel: "Avanzado",
+            duracion: "80 horas",
+            modulos: 14,
+            icono: "fas fa-brain"
+        }
+    ];
+
+    // Colores para los niveles
+    const nivelColores = {
+        "Básico": "#2a9d8f",
+        "Intermedio": "#f4a261",
+        "Avanzado": "#e76f51"
+    };
+
+    // Función para generar las tarjetas de cursos
+    function generarTarjetasCursos() {
+        const container = document.getElementById('courses-container');
+        container.innerHTML = '';
+
+        cursos.forEach(curso => {
+            const tarjeta = document.createElement('div');
+            tarjeta.className = 'course-card';
+
+            tarjeta.innerHTML = `
+                    <div class="course-image" style="background-color: ${nivelColores[curso.nivel]}20;">
+                        <i class="${curso.icono}" style="color: ${nivelColores[curso.nivel]}"></i>
+                        <div class="course-level" style="background-color: ${nivelColores[curso.nivel]}">
+                            ${curso.nivel}
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-category">${curso.categoria}</div>
+                        <h3 class="course-title">${curso.titulo}</h3>
+                        <p class="course-description">${curso.descripcion}</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <i class="far fa-clock"></i> ${curso.duracion}
+                            </div>
+                            <div class="course-modules">
+                                <i class="fas fa-book-open"></i> ${curso.modulos} módulos
+                            </div>
+                        </div>
+                        <button class="enroll-btn">
+                            <i class="fas fa-user-plus"></i> Inscribirse
+                        </button>
+                    </div>
+                `;
+
+            container.appendChild(tarjeta);
+        });
+    }
+
+    // Función para manejar los filtros
+    function configurarFiltros() {
+        const botonesArea = document.querySelectorAll('#area-filters .filter-btn');
+        const botonesNivel = document.querySelectorAll('#level-filters .filter-btn');
+
+        // Filtros por área
+        botonesArea.forEach(boton => {
+            boton.addEventListener('click', function() {
+                botonesArea.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                // En una implementación real, aquí se filtrarían los cursos
+                console.log(`Filtrar por área: ${this.textContent}`);
+            });
+        });
+
+        // Filtros por nivel
+        botonesNivel.forEach(boton => {
+            boton.addEventListener('click', function() {
+                botonesNivel.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                // En una implementación real, aquí se filtrarían los cursos
+                console.log(`Filtrar por nivel: ${this.textContent}`);
+            });
+        });
+
+        // Botones de inscripción
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('enroll-btn') || e.target.closest('.enroll-btn')) {
+                const tarjeta = e.target.closest('.course-card');
+                const titulo = tarjeta.querySelector('.course-title').textContent;
+                alert(`Te has inscrito al curso: ${titulo}\n\nEn una implementación real, esto redirigiría a un formulario de inscripción.`);
+            }
+        });
+    }
+
+    // Menú móvil
+    function configurarMenuMovil() {
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', function() {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'var(--primary-color)';
+                navLinks.style.padding = '1rem';
+                navLinks.style.gap = '1rem';
+                navLinks.style.boxShadow = '0 5px 10px rgba(0,0,0,0.2)';
+            }
+        });
+
+        // Ajustar menú al redimensionar ventana
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'row';
+                navLinks.style.position = 'static';
+                navLinks.style.backgroundColor = 'transparent';
+                navLinks.style.padding = '0';
+                navLinks.style.boxShadow = 'none';
+            } else {
+                navLinks.style.display = 'none';
+            }
+        });
+    }
+
+    // Inicializar la aplicación cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+        generarTarjetasCursos();
+        configurarFiltros();
+        configurarMenuMovil();
+    });
+</script>
+</body>
+</html>
